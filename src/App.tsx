@@ -1,52 +1,58 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import Entry from './components/Entry'
+import Board from './components/Board'
+import AllBoards from './components/AllBoards'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import './App.css'
 
 function App() {
   const [words, setWords] = useState<string>('');
+  const [count, setCount] = useState<number | ''>('');
   const [boardWords, setBoardWords] = useState<string[]>([]);
+  const [allBoards, setAllBoards] = useState<string[][]>([]);
 
- function buildBoard() {
-  const wordList = words.split('\n').map(word => word.trim()).filter(Boolean)
+  function buildSingleBoard() {
+    const wordList = words.split('\n').map(word => word.trim()).filter(Boolean);
 
-  console.log('word', wordList);
+    const randomList: string[] = [];
+    while(wordList.length) {
+      const randomIndex = Math.floor(Math.random() * wordList.length)
+      const word = wordList.splice(randomIndex, 1);
 
-  let randomList =[];
-
-  while(wordList.length) {
-    const randomIndex = Math.floor(Math.random() * wordList.length)
-
-    let word = wordList.splice(randomIndex, 1);
-    randomList.push(word[0]);
+      randomList.push(word[0]);
+    }
+    console.log('rando', randomList)
+    return randomList;
   }
-  console.log('rando', randomList)
-  setBoardWords(randomList)
 
- }
+  function buildBoard() {
+    const boards: string[][] = [];
+
+    const boardCount = count === '' ? 0 : count;
+
+    let remaining = boardCount;
+
+    while (remaining > 0) {
+      boards.push(buildSingleBoard());
+      remaining--;
+    }
+
+    setAllBoards(boards);
+    console.log('all', boards);
+  }
 
   return (
     <>
       <section className="min-h-screen flex flex-col items-center justify-center bg-gray-950">
         <main className="w-full max-w-[1000px] mx-auto">
           <Header title="That's a Bingo!" />
-            <Entry words={words} setWords={setWords} buildBoard={buildBoard} />
-          <div>
-            {boardWords.length > 0 && (
-              <div className="grid grid-cols-5 gap-2">
-                {boardWords.map((word, index) => (
-                  <div
-                    key={index}
-                    className="aspect-square flex items-center justify-center bg-white rounded-lg p-2 text-center font-bold"
-                  >
-                    {word}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <Entry
+            words={words} setWords={setWords}
+            count={count} setCount={setCount}
+            buildBoard={buildBoard} />
+          <AllBoards allBoards={allBoards}/>
         </main>
       </section>
 
