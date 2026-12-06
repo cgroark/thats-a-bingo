@@ -1,7 +1,7 @@
 type EntryProps = {
   words: string;
   count: number | '';
-  setCount: (value: number | '') => void;
+  setCount: (value: number) => void;
   setWords: (value: string) => void;
   buildBoard: () => void;
 }
@@ -14,7 +14,7 @@ function Entry({words, count, setWords,setCount, buildBoard}: EntryProps) {
       type="number"
       className="bg-white"
       value={count}
-        onChange={(e) => setCount(e.target.value === '' ? '' : Number(e.target.value))}
+        onChange={(e) => setCount(Number(e.target.value))}
       />
     <label htmlFor="words" className="text-white">
       Drop in your words (one per line)
@@ -28,9 +28,9 @@ function Entry({words, count, setWords,setCount, buildBoard}: EntryProps) {
     />
     <button
       onClick={buildBoard}
-      className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-md p-3"
+      className="bg-primary hover:bg-primary/80 text-white font-bold rounded-md p-2"
       >
-        Build the Board
+        Create your cards
     </button>
   </div>
   )

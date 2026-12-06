@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #78658d;;
+  --color-secondary: #32877a;
+  --color-accent: #facc15;
+  --color-background: #221f20;
+  --color-surface: #1f2937;
+}
+
 html, body, #root {
   min-height: 100%;
 }
