@@ -47,7 +47,7 @@ function App() {
 
   return (
     <>
-    <div className="md:bg-primary md:p-2">
+    <div className="md:bg-primary md:p-2 font-body">
       <section className="min-h-screen flex flex-col items-center pt-10 bg-background rounded-none md:rounded-xl">
         <main className="w-full max-w-[1000px] mx-auto p-2">
           <Header title="That's a Bingo!" />

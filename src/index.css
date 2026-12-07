@@ -4,11 +4,13 @@
   --color-primary: #78658d;;
   --color-secondary: #32877a;
   --color-tertiary: #474445;
-
   --color-accent: #facc15;
   --color-background: #221f20;
   --color-surface: #1f2937;
+  --font-display: "Trebuchet MS", "Arial Rounded MT Bold", sans-serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
 }
+
 
 html, body, #root {
   min-height: 100%;

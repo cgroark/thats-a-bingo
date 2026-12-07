@@ -4,7 +4,7 @@ type HeaderProps = {
 
 function Header({title}: HeaderProps) {
   return (
-    <h1 className="text-5xl font-bold text-white mb-7 mt-3 text-center">
+    <h1 className="text-5xl font-display font-bold text-white mb-7 mt-3 text-center">
           {title}
     </h1>
   )
