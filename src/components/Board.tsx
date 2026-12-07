@@ -1,7 +1,7 @@
 type BoardProps = {
   boardWords: string[];
   size?: 'normal' | 'small';
-  title: string;
+  title?: string;
 }
 function Board({boardWords, size, title}: BoardProps) {
 const fontSize = size === 'small'
