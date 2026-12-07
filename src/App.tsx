@@ -26,11 +26,10 @@ function App() {
   }
 
   function buildBoard() {
+    if (count === '' || count < 1) return;
     const boards: string[][] = [];
 
-    const boardCount = count;
-
-    let remaining = boardCount;
+    let remaining = Number(count);
 
     while (remaining > 0) {
       boards.push(buildSingleBoard());
