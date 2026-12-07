@@ -4,15 +4,11 @@ import Entry from './components/Entry'
 import Board from './components/Board'
 import { downloadPDF } from './utils/downloadPDF'
 import BoardsDrawer from './utils/BoardsDrawer'
-import AllBoards from './components/AllBoards'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
 import './App.css'
 
 function App() {
   const [words, setWords] = useState<string>('');
   const [count, setCount] = useState<number>(1);
-  const [boardWords, setBoardWords] = useState<string[]>([]);
   const [allBoards, setAllBoards] = useState<string[][]>([]);
 
   function buildSingleBoard() {
