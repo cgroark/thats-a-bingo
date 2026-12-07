@@ -8,7 +8,7 @@ import './App.css'
 
 function App() {
   const [words, setWords] = useState<string>('');
-  const [count, setCount] = useState<number>(1);
+  const [count, setCount] = useState<number | ''>(1);
   const [allBoards, setAllBoards] = useState<string[][]>([]);
 
   function buildSingleBoard() {
