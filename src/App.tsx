@@ -47,35 +47,28 @@ function App() {
 
   return (
     <>
-      <section className="min-h-screen flex flex-col items-center pt-10 bg-background">
-        <main className="w-full max-w-[1000px] mx-auto">
+    <div className="md:bg-primary md:p-2">
+      <section className="min-h-screen flex flex-col items-center pt-10 bg-background rounded-none md:rounded-xl">
+        <main className="w-full max-w-[1000px] mx-auto p-2">
           <Header title="That's a Bingo!" />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-5">
-            <div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 items-start">
+            <div className="p-5 bg-tertiary rounded-xl mt-7">
               <Entry
                 words={words} setWords={setWords}
                 count={count} setCount={setCount}
                 buildBoard={buildBoard} />
-              {/* <AllBoards allBoards={allBoards}/> */}
             </div>
-            <div className="mt-7">
+            <div className="p-3 bg-secondary rounded-xl mt-7">
               <Board boardWords={allBoards[0] ?? []}/>
               {allBoards.length > 0 && (
                 <div className="grid grid-cols-2 gap-5 my-5">
                   <button
                     onClick={() => downloadPDF(allBoards)}
                     disabled={allBoards.length === 0}
-                    className="w-full bg-secondary hover:bg-secondary/80 disabled:opacity-50 text-white font-bold py-2 rounded-lg"
+                    className="w-full bg-tertiary hover:bg-tertiary/80 text-white py-2 rounded-md cursor-pointer transition-colors duration-200"
                   >
                     Download {count} {count === 1 ? 'Card' : 'Cards'}
                   </button>
-                  {/* <button
-                    onClick={() => downloadPDF(allBoards)}
-                    disabled={allBoards.length === 0}
-                    className="w-full bg-secondary hover:bg-secondary/80 disabled:opacity-50 text-white font-bold py-2 rounded-lg"
-                  >
-                    View All
-                  </button> */}
                   <BoardsDrawer allBoards={allBoards} />
                 </div>
               )}
@@ -84,7 +77,7 @@ function App() {
           </div>
         </main>
       </section>
-
+    </div>
     </>
   )
 }

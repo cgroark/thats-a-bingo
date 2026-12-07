@@ -24,8 +24,8 @@ function BoardsDrawer({ allBoards }: BoardsDrawerProps) {
   return (
     <Drawer.Root direction={isMobile ? "bottom" : "right"}>
       <Drawer.Trigger asChild>
-        <button className="bg-primary text-white px-4 py-2 rounded-lg">
-          View all boards
+        <button className="w-full bg-primary hover:bg-primary/80 text-white py-2 rounded-md cursor-pointer transition-colors duration-200">
+          View all cards
         </button>
       </Drawer.Trigger>
 
@@ -42,15 +42,15 @@ function BoardsDrawer({ allBoards }: BoardsDrawerProps) {
           <div className="flex items-center justify-between border-b p-5">
             <div>
               <Drawer.Title className="text-xl font-bold">
-                All Bingo Boards
+                All Bingo Cards
               </Drawer.Title>
               <Drawer.Description className="text-sm text-gray-500">
-                {allBoards.length} boards generated
+                {allBoards.length} cards generated
               </Drawer.Description>
             </div>
 
             <Drawer.Close asChild>
-              <button className="rounded-md px-3 py-2 hover:bg-gray-100">
+              <button className="bg-primary hover:bg-primary/80 text-white py-2 rounded-md cursor-pointer transition-colors duration-200 p-2">
                 Close
               </button>
             </Drawer.Close>

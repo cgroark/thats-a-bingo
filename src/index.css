@@ -3,6 +3,8 @@
 @theme {
   --color-primary: #78658d;;
   --color-secondary: #32877a;
+  --color-tertiary: #474445;
+
   --color-accent: #facc15;
   --color-background: #221f20;
   --color-surface: #1f2937;
