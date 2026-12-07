@@ -1,7 +1,7 @@
 
 import { jsPDF } from "jspdf";
 
-export function downloadPDF(allBoards: string[][]) {
+export function downloadPDF(allBoards: string[][], title: string) {
   if (allBoards.length === 0) return;
 
   const doc = new jsPDF("portrait", "mm", "a4");
@@ -13,12 +13,24 @@ export function downloadPDF(allBoards: string[][]) {
   const cellSize = boardSize / 5;
 
   const startX = (pageWidth - boardSize) / 2;
-  const startY = (pageHeight - boardSize) / 2;
+  const startY = (pageHeight - boardSize) / 2 + 10;
 
   allBoards.forEach((board, boardIndex) => {
     if (boardIndex > 0) {
       doc.addPage();
     }
+
+    // Draw title - 24pt
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(24);
+    const titleLines = doc.splitTextToSize(
+      title || "That's a Bingo!",
+      boardSize
+    );
+
+    doc.text(titleLines, pageWidth / 2, 35, {
+      align: "center",
+    });
 
     board.forEach((word, index) => {
       const row = Math.floor(index / 5);
@@ -33,13 +45,14 @@ export function downloadPDF(allBoards: string[][]) {
       doc.setFillColor(255, 255, 255);
       doc.rect(x, y, cellSize, cellSize, "FD");
 
-      // Fit text inside cell
-      let fontSize = 12;
+      // Fit text inside cell - starting at 14pt
+      let fontSize = 14;
       let lines: string[];
 
       do {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(fontSize);
+
         lines = doc.splitTextToSize(word, cellSize - 6);
 
         const textHeight = lines.length * fontSize * 0.4;
@@ -60,5 +73,11 @@ export function downloadPDF(allBoards: string[][]) {
     });
   });
 
-  doc.save("thats-a-bingo.pdf");
+  // Use title for filename
+  const filename = (title.trim() || "thats-a-bingo")
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-|-$/g, "")
+    .toLowerCase();
+
+  doc.save(`${filename}.pdf`);
 }

@@ -1,18 +1,27 @@
 type EntryProps = {
   words: string;
- count: number | '';
+  count: number | '';
+  title: string;
   setCount: (value: number | '') => void;
   setWords: (value: string) => void;
+  setTitle: (value: string) => void;
   buildBoard: () => void;
 }
 
-function Entry({words, count, setWords,setCount, buildBoard}: EntryProps) {
+function Entry({words, count, title, setWords,setCount, setTitle, buildBoard}: EntryProps) {
   return (
    <div className="flex flex-col gap-2 w-full">
+    <label htmlFor="title" className="text-white text-xl">Add a title</label>
+    <input
+      type="text"
+      className="bg-white mb-5 rounded-md p-3"
+      value={title}
+      onChange={(e) => setTitle(e.target.value)}
+      />
     <label htmlFor="count" className="text-white text-xl ">How many cards?</label>
     <input
       type="number"
-      className="bg-white mb-5"
+      className="bg-white mb-5 rounded-md p-1"
       value={count}
       onChange={(e) => setCount(e.target.value === '' ? '' : Number(e.target.value))}
       />

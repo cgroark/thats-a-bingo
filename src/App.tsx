@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import Header from './components/Header'
+// import Header from './components/Header'
 import Entry from './components/Entry'
 import Board from './components/Board'
 import { downloadPDF } from './utils/downloadPDF'
 import BoardsDrawer from './utils/BoardsDrawer'
+import ArcadeBanner from './components/ArcadeBanner'
 import './App.css'
 
 function App() {
   const [words, setWords] = useState<string>('');
+  const [title, setTitle] = useState<string>('');
   const [count, setCount] = useState<number | ''>(1);
   const [allBoards, setAllBoards] = useState<string[][]>([]);
 
@@ -21,7 +23,6 @@ function App() {
 
       randomList.push(word[0]);
     }
-    console.log('rando', randomList)
     return randomList;
   }
 
@@ -37,34 +38,35 @@ function App() {
     }
 
     setAllBoards(boards);
-    console.log('all', boards);
   }
 
   return (
     <>
     <div className="md:bg-primary md:p-2 font-body">
-      <section className="min-h-screen flex flex-col items-center pt-10 bg-background rounded-none md:rounded-xl">
+      <section className="min-h-screen flex flex-col items-center pt-5 bg-background rounded-none md:rounded-xl">
         <main className="w-full max-w-[1000px] mx-auto p-2">
-          <Header title="That's a Bingo!" />
+          {/* <Header title="That's a Bingo!" /> */}
+          <ArcadeBanner />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 items-start">
             <div className="p-5 bg-tertiary rounded-xl mt-7">
               <Entry
                 words={words} setWords={setWords}
                 count={count} setCount={setCount}
+                title={title} setTitle={setTitle}
                 buildBoard={buildBoard} />
             </div>
             <div className="p-3 bg-secondary rounded-xl mt-7">
-              <Board boardWords={allBoards[0] ?? []}/>
+              <Board title={title} boardWords={allBoards[0] ?? []}/>
               {allBoards.length > 0 && (
                 <div className="grid grid-cols-2 gap-5 my-5">
                   <button
-                    onClick={() => downloadPDF(allBoards)}
+                    onClick={() => downloadPDF(allBoards, title)}
                     disabled={allBoards.length === 0}
                     className="w-full bg-tertiary hover:bg-tertiary/80 text-white py-2 rounded-md cursor-pointer transition-colors duration-200"
                   >
                     Download {count} {count === 1 ? 'Card' : 'Cards'}
                   </button>
-                  <BoardsDrawer allBoards={allBoards} />
+                  <BoardsDrawer allBoards={allBoards} title={title} />
                 </div>
               )}
             </div>

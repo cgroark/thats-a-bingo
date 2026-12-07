@@ -5,9 +5,10 @@ import AllBoards from "../components/AllBoards";
 
 type BoardsDrawerProps = {
   allBoards: string[][];
+  title: string;
 };
 
-function BoardsDrawer({ allBoards }: BoardsDrawerProps) {
+function BoardsDrawer({ allBoards, title }: BoardsDrawerProps) {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -57,6 +58,10 @@ function BoardsDrawer({ allBoards }: BoardsDrawerProps) {
           </div>
 
           <div className="flex-1 overflow-y-auto p-5">
+            {title && (
+              <h2 className="text-center text-xl mb-2">{title}</h2>
+            )}
+
             <AllBoards allBoards={allBoards} />
           </div>
         </Drawer.Content>
