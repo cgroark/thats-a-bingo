@@ -1,7 +1,7 @@
 
 import { jsPDF } from "jspdf";
 
-export function downloadPDF(allBoards: string[][], title: string) {
+export function downloadPDF(allBoards: string[][], title: string, freeSquare: string) {
   if (allBoards.length === 0) return;
 
   const doc = new jsPDF("portrait", "mm", "a4");
@@ -33,6 +33,9 @@ export function downloadPDF(allBoards: string[][], title: string) {
     });
 
     board.forEach((word, index) => {
+      const cellText = index === 12 && freeSquare
+      ? freeSquare
+      : word;
       const row = Math.floor(index / 5);
       const col = index % 5;
 
@@ -46,14 +49,14 @@ export function downloadPDF(allBoards: string[][], title: string) {
       doc.rect(x, y, cellSize, cellSize, "FD");
 
       // Fit text inside cell - starting at 14pt
-      let fontSize = 14;
+      let fontSize = 16;
       let lines: string[];
 
       do {
         doc.setFont("helvetica", "bold");
         doc.setFontSize(fontSize);
 
-        lines = doc.splitTextToSize(word, cellSize - 6);
+        lines = doc.splitTextToSize(cellText, cellSize - 6);
 
         const textHeight = lines.length * fontSize * 0.4;
 

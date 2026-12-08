@@ -2,8 +2,9 @@ type BoardProps = {
   boardWords: string[];
   size?: 'normal' | 'small';
   title?: string;
+  freeSquare?: string;
 }
-function Board({boardWords, size, title}: BoardProps) {
+function Board({boardWords, size, title, freeSquare}: BoardProps) {
 const fontSize = size === 'small'
   ? 'text-xs'
   : 'text-xs md:text-sm';
@@ -19,7 +20,10 @@ return (
             key={index}
             className={`min-h-24 min-w-0 flex items-center justify-center overflow-hidden bg-white p-1 text-center text-sm font-bold leading-tight border-1 border-background [overflow-wrap:anywhere] ${fontSize}`}
           >
-            {boardWords ? boardWords[index] : ''}
+            {boardWords ?
+              index === 12 && freeSquare ? freeSquare
+              :  boardWords[index] ?? ''
+              : ''}
           </div>
         ))}
       </div>

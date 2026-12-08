@@ -6,9 +6,10 @@ import AllBoards from "../components/AllBoards";
 type BoardsDrawerProps = {
   allBoards: string[][];
   title: string;
+  freeSquare?: string;
 };
 
-function BoardsDrawer({ allBoards, title }: BoardsDrawerProps) {
+function BoardsDrawer({ allBoards, title, freeSquare }: BoardsDrawerProps) {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -62,7 +63,7 @@ function BoardsDrawer({ allBoards, title }: BoardsDrawerProps) {
               <h2 className="text-center text-xl mb-2">{title}</h2>
             )}
 
-            <AllBoards allBoards={allBoards} />
+            <AllBoards allBoards={allBoards} freeSquare={freeSquare} />
           </div>
         </Drawer.Content>
       </Drawer.Portal>
