@@ -1,10 +1,10 @@
 import { useState } from 'react'
-// import Header from './components/Header'
+import Header from './components/Header'
 import Entry from './components/Entry'
 import Board from './components/Board'
 import { downloadPDF } from './utils/downloadPDF'
 import BoardsDrawer from './utils/BoardsDrawer'
-import ArcadeBanner from './components/ArcadeBanner'
+// import ArcadeBanner from './components/ArcadeBanner'
 import './App.css'
 
 function App() {
@@ -46,8 +46,8 @@ function App() {
     <div className="font-body">
       <div className="md:bg-primary md:p-2">
         <section className="min-h-screen flex flex-col items-center bg-background rounded-none md:rounded-xl">
-          <ArcadeBanner />
-
+          {/* <ArcadeBanner /> */}
+          <Header title="Bingo"/>
           <main className="w-full max-w-[1000px] mx-auto p-2">
             {/* <Header title="That's a Bingo!" /> */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 items-start">
