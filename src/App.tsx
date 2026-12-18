@@ -47,7 +47,7 @@ function App() {
       <div className="md:bg-primary md:p-2">
         <section className="min-h-screen flex flex-col items-center bg-background rounded-none md:rounded-xl">
           {/* <ArcadeBanner /> */}
-          <Header title="Bingo"/>
+          <Header title="It's a Bingo"/>
           <main className="w-full max-w-[1000px] mx-auto p-2">
             {/* <Header title="That's a Bingo!" /> */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 my-5 items-start">
