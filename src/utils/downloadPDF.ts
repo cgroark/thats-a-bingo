@@ -59,37 +59,49 @@ export function downloadPDF(
       doc.rect(x, y, cellSize, cellSize, "FD");
 
       // Fit text inside cell
-      let fontSize = 16;
-      let lines: string[] = [];
-      let textHeight = 0;
 
-      do {
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(fontSize);
+// Fit text inside cell
+    let fontSize = 16;
+    let lines: string[] = [];
 
-        lines = doc.splitTextToSize(
-          cellText,
-          cellSize - 8
-        );
+    const maxTextWidth = cellSize - 8;
+    const minFontSize = 6;
 
-        textHeight = lines.length * fontSize * 0.4;
-
-        if (textHeight <= cellSize - 8) break;
-
-        fontSize--;
-      } while (fontSize > 6);
-
-      // Centre text vertically and horizontally
+    do {
+      doc.setFont("helvetica", "bold");
       doc.setFontSize(fontSize);
 
-      textHeight = lines.length * fontSize * 0.4;
+      // Wrap phrases naturally
+      lines = doc.splitTextToSize(cellText, maxTextWidth);
 
-      const textY =
-        y + (cellSize - textHeight) / 2 + fontSize * 0.3;
+      // Check the width of the longest individual word
+      const longestWord = cellText
+        .trim()
+        .split(/\s+/)
+        .reduce((longest, word) =>
+          word.length > longest.length ? word : longest, ''
+        );
 
-      doc.text(lines, x + cellSize / 2, textY, {
-        align: "center",
-      });
+      const longestWordWidth = doc.getTextWidth(longestWord);
+
+      if (longestWordWidth <= maxTextWidth) break;
+
+      fontSize--;
+    } while (fontSize > minFontSize);
+
+    // Set final font size
+    doc.setFontSize(fontSize);
+
+    // Calculate approximate height of wrapped text
+    const textHeight = lines.length * fontSize * 0.4;
+
+    const textY =
+      y + (cellSize - textHeight) / 2 + fontSize * 0.3;
+
+    // Draw wrapped text
+    doc.text(lines, x + cellSize / 2, textY, {
+      align: "center",
+    });
     });
   });
 
